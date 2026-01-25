@@ -1,0 +1,77 @@
+{
+  "$schema": "./fishmarket.config.schema.json",
+  "_comment": "FISHMARKET AGENT CONFIGURATION - Copy to fishmarket.config.json and customize",
+  
+  "project": {
+    "name": "my-app",
+    "description": "AI-generated application",
+    "version": "0.1.0"
+  },
+  
+  "scaffold": {
+    "framework": "nextjs",
+    "_framework_options": ["nextjs", "react-native"],
+    
+    "features": {
+      "tailwind": true,
+      "typescript": true,
+      "docker": true,
+      "testing": true
+    }
+  },
+  
+  "styling": {
+    "theme": "dark",
+    "_theme_options": ["light", "dark", "system"],
+    
+    "primaryColor": "#007AFF",
+    "fontFamily": "Inter"
+  },
+  
+  "typescript": {
+    "strict": true,
+    "noAny": true,
+    "pathAliases": {
+      "@/*": ["./*"],
+      "@components/*": ["./app/components/*"],
+      "@utils/*": ["./utils/*"]
+    }
+  },
+  
+  "testing": {
+    "runner": "vitest",
+    "coverage": {
+      "enabled": true,
+      "threshold": 80
+    }
+  },
+  
+  "agent": {
+    "mode": "autonomous",
+    "_mode_options": ["autonomous", "supervised"],
+    
+    "autoCommit": false,
+    "commitPrefix": "feat",
+    
+    "validation": {
+      "runTestsBeforeCommit": true,
+      "runLintBeforeCommit": true,
+      "requirePassingTests": true
+    }
+  },
+  
+  "api": {
+    "baseUrl": "https://api.example.com",
+    "authType": "bearer",
+    "_authType_options": ["none", "bearer", "api-key", "oauth"]
+  },
+  
+  "deployment": {
+    "platform": "vercel",
+    "_platform_options": ["vercel", "docker", "aws", "railway"],
+    
+    "environment": "development",
+    "_environment_options": ["development", "staging", "production"]
+  }
+}
+
